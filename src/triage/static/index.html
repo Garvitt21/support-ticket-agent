@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Support Triage Agent</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+  h1 { margin-bottom: .2rem } .sub { color: #666; margin-top: 0 }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  @media (max-width: 700px) { .grid { grid-template-columns: 1fr } }
+  input, textarea, button { width: 100%; padding: .6rem; margin: .3rem 0; font: inherit; box-sizing: border-box; }
+  button { background: #2b59c3; color: #fff; border: 0; border-radius: 6px; cursor: pointer }
+  button:disabled { opacity: .6 }
+  .card { border: 1px solid #ddd; border-radius: 8px; padding: .8rem; margin: .6rem 0 }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: .8rem; background: #eee; margin-right: 4px }
+  .auto { background: #d8f3dc } .esc { background: #ffe0e0 }
+  pre { white-space: pre-wrap; margin: .4rem 0 0 }
+</style>
+</head>
+<body>
+<h1>Support Triage Agent</h1>
+<p class="sub">Classify, answer from the knowledge base, or escalate to a human.</p>
+<div class="grid">
+  <section>
+    <h3>Submit a ticket</h3>
+    <input id="sender" placeholder="Email" value="customer@example.com">
+    <input id="subject" placeholder="Subject">
+    <textarea id="body" rows="6" placeholder="Describe the problem..."></textarea>
+    <button id="send">Triage ticket</button>
+    <div id="result"></div>
+  </section>
+  <section>
+    <h3>Human escalation queue</h3>
+    <button id="refresh">Refresh</button>
+    <div id="queue"></div>
+  </section>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+async function loadQueue() {
+  const items = await (await fetch("/api/escalations")).json();
+  $("queue").innerHTML = items.length ? items.slice().reverse().map(e => `
+    <div class="card"><b>${esc(e.ticket_id)}</b> ${esc(e.subject)}<br>
+    <span class="tag">${esc(e.category)}</span><span class="tag">${esc(e.urgency)}</span>
+    <pre>${esc(e.summary)}</pre></div>`).join("") : "<p>Queue is empty.</p>";
+}
+
+$("send").onclick = async () => {
+  $("send").disabled = true; $("result").innerHTML = "Thinking...";
+  try {
+    const r = await fetch("/api/tickets", { method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({ sender: $("sender").value, subject: $("subject").value, body: $("body").value }) });
+    if (!r.ok) throw new Error(await r.text());
+    const d = await r.json();
+    const cls = d.resolution === "auto_replied" ? "auto" : "esc";
+    $("result").innerHTML = `<div class="card"><b>${esc(d.ticket_id)}</b>
+      <span class="tag ${cls}">${esc(d.resolution)}</span>
+      <span class="tag">${esc(d.category)}</span><span class="tag">${esc(d.urgency)}</span>
+      <pre>${esc(d.reply || d.escalation_summary)}</pre></div>`;
+    loadQueue();
+  } catch (e) { $("result").innerHTML = `<div class="card esc">Error: ${esc(e.message)}</div>`; }
+  $("send").disabled = false;
+};
+$("refresh").onclick = loadQueue;
+loadQueue();
+</script>
+</body>
+</html>

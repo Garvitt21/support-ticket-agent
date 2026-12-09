@@ -1,4 +1,4 @@
-.PHONY: setup test lint run graph
+.PHONY: setup test lint run graph serve
 setup:
 	uv sync
 test:
@@ -9,3 +9,5 @@ run:
 	uv run triage run data/sample_tickets.json
 graph:
 	uv run triage graph
+serve:
+	uv run uvicorn triage.api:app --reload

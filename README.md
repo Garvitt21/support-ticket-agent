@@ -14,7 +14,8 @@ START -> classify -> [simple?] -> retrieve_kb -> answer -> [confident?] -> respo
 uv sync                      # installs Python 3.12 + deps
 cp .env.example .env         # add your ANTHROPIC_API_KEY
 make test                    # foundations pass; exercises fail until you write them
-make run                     # triage the sample tickets
+make run                     # triage the sample tickets (CLI)
+make serve                   # backend + web UI at http://127.0.0.1:8000
 ```
 
 ## Layout
@@ -23,6 +24,7 @@ make run                     # triage the sample tickets
 |---|---|
 | `src/triage/state.py`, `schemas.py` | state + LLM output models (done) |
 | `src/triage/graph.py` | graph wiring (done) |
+| `src/triage/api.py`, `static/index.html` | FastAPI backend + web frontend (done) |
 | `src/triage/kb.py`, `store.py`, `cli.py` | KB loader, persistence, CLI (done) |
 | `src/triage/nodes/classify.py` | **Exercise 1** |
 | `src/triage/retrieval.py` | **Exercise 2** |
