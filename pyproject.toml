@@ -10,8 +10,8 @@ dependencies = [
     "langchain-anthropic>=0.3",
     "pydantic>=2.7",
     "python-dotenv>=1.0",
-    "fastapi>=0.115",
-    "uvicorn>=0.30",
+    "django>=5.1",
+    "psycopg[binary]>=3.2",
 ]
 
 [dependency-groups]

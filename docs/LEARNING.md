@@ -90,5 +90,5 @@ Expected: T-001 and T-002 auto-reply; T-003 and T-004 escalate.
 2. **Evals**: a labelled set of tickets and a script measuring classification accuracy / escalation precision.
 3. **Embeddings retrieval** with a vector store.
 4. **LangSmith tracing** (set `LANGSMITH_API_KEY`, `LANGSMITH_TRACING=true`) to see every node's input and output.
-5. **Real inbox integration**: Gmail API or a webhook (FastAPI) instead of a JSON file.
+5. **Real inbox integration**: Gmail API or a webhook (Django) instead of a JSON file.
 6. **Retry/fallback node** when the LLM output fails validation.

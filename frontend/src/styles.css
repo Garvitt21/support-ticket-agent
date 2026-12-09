@@ -1,0 +1,12 @@
+body { font-family: system-ui, sans-serif; color: #222; margin: 0; }
+main { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+h1 { margin-bottom: 0.2rem; } .sub { color: #666; margin-top: 0; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+@media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+input, textarea, button { width: 100%; padding: 0.6rem; margin: 0.3rem 0; font: inherit; box-sizing: border-box; }
+button { background: #2b59c3; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+button:disabled { opacity: 0.6; }
+.card { border: 1px solid #ddd; border-radius: 8px; padding: 0.8rem; margin: 0.6rem 0; }
+.tag { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 0.8rem; background: #eee; margin-right: 4px; }
+.auto { background: #d8f3dc; } .esc { background: #ffe0e0; }
+pre { white-space: pre-wrap; margin: 0.4rem 0 0; font-family: inherit; }

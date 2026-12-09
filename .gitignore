@@ -8,3 +8,6 @@ dist/
 data/outbox/
 data/escalations.jsonl
 .DS_Store
+node_modules/
+frontend/dist/
+.vscode/
