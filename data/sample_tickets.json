@@ -1,0 +1,6 @@
+[
+  {"ticket_id": "T-001", "sender": "ana@example.com", "subject": "How do I reset my password?", "body": "I forgot my password and the login page keeps rejecting me. How can I reset it?"},
+  {"ticket_id": "T-002", "sender": "bob@example.com", "subject": "Refund for double charge", "body": "I was charged twice for my March subscription. Can I get one of them refunded?"},
+  {"ticket_id": "T-003", "sender": "cara@example.com", "subject": "THIS IS UNACCEPTABLE", "body": "Your service has been down for 3 days, I'm losing customers and I want to talk to a manager now."},
+  {"ticket_id": "T-004", "sender": "dan@example.com", "subject": "Do you support SSO with Okta?", "body": "We're evaluating you for our 200-person company. Do you support SAML SSO and custom data residency in the EU?"}
+]
