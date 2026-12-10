@@ -34,3 +34,7 @@ markers = ["exercise: your practice exercises (fail until implemented)"]
 [tool.ruff]
 line-length = 100
 src = ["src", "tests"]
+extend-exclude = ["api/migrations"]
+
+[tool.ruff.lint]
+ignore = ["RUF012", "EXE001"]

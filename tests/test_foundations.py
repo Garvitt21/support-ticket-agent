@@ -1,7 +1,7 @@
 """Tests for code that is already written (must always pass)."""
 
-from triage.kb import load_kb
 from triage.graph import build_graph
+from triage.kb import load_kb
 
 
 def test_kb_loads_and_chunks():

@@ -1,4 +1,6 @@
-# Learning guide: what you need to know for each exercise
+# Learning guide: concepts behind each part of the agent
+
+> All five parts below are now implemented. Read each section, then open the matching file to see how it works, or delete the body of a function and re-implement it as practice.
 
 Work in order. After each one, run its test / the CLI and commit.
 Docs: https://langchain-ai.github.io/langgraph/ · https://python.langchain.com/docs/

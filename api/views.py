@@ -68,7 +68,9 @@ def submit_ticket(request):
 @require_GET
 def list_escalations(request):
     """The human queue: tickets the agent escalated, newest first."""
-    rows = Ticket.objects.filter(resolution="escalated").values(
-        "ticket_id", "subject", "category", "urgency", "created_at"
-    ).annotate(summary=models.F("escalation_summary"))
+    rows = (
+        Ticket.objects.filter(resolution="escalated")
+        .values("ticket_id", "subject", "category", "urgency", "created_at")
+        .annotate(summary=models.F("escalation_summary"))
+    )
     return JsonResponse(list(rows), safe=False)

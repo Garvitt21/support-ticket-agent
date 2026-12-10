@@ -13,7 +13,9 @@ def load_kb(kb_dir: str | None = None) -> list[KBChunk]:
         for line in path.read_text().splitlines():
             if line.startswith("## "):
                 if lines:
-                    chunks.append(KBChunk(source=path.name, title=title, text="\n".join(lines).strip()))
+                    chunks.append(
+                        KBChunk(source=path.name, title=title, text="\n".join(lines).strip())
+                    )
                 title, lines = line[3:].strip(), []
             elif not line.startswith("# "):
                 lines.append(line)

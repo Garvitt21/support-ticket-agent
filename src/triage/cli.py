@@ -23,7 +23,9 @@ def main() -> None:
         tickets = json.load(f)
     for t in tickets:
         out = app.invoke(t)
-        print(f"[{t['ticket_id']}] {out.get('category')}/{out.get('urgency')} -> {out['resolution']}")
+        print(
+            f"[{t['ticket_id']}] {out.get('category')}/{out.get('urgency')} -> {out['resolution']}"
+        )
         if out["resolution"] == "escalated":
             print(f"    summary: {out.get('escalation_summary', '')[:200]}")
 
